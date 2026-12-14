@@ -11,7 +11,7 @@ from pathlib import Path
 import duckdb
 import pandas as pd
 
-KEYS = {"ohlc": ["open_time"], "trades": ["trade_id"], "ticker": ["symbol", "event_time", "received_time"],
+KEYS = {"ohlc": ["open_time"], "day_prices": ["open_time"], "trades": ["trade_id"], "ticker": ["symbol", "event_time", "received_time"],
         "ws_raw": ["channel", "symbol", "received_time", "payload"], "book_samples": ["symbol", "received_time"]}
 
 

@@ -61,6 +61,18 @@ def cmd_build_bars(a, s: Settings) -> None:
     print(f"{len(bars)} bougies {a.interval} min reconstruites")
 
 
+def cmd_fetch_daily_sampled(a, s: Settings) -> None:
+    from .data.sampled import sample_day_prices
+    rest = KrakenPublicREST(min_interval_s=a.min_interval)
+    end = a.until or str(pd.Timestamp.now(tz="UTC").floor("D") - pd.Timedelta("1D"))
+    p = sample_day_prices(rest, a.pair, a.since, end,
+                          progress=lambda i, n, d: print(f"{a.pair} {i}/{n} {d.date()}", flush=True))
+    p = p.rename(columns={"day": "open_time"})
+    p["received_time"] = pd.Timestamp.now(tz="UTC")
+    storage.append(s.data_dir, "day_prices", a.pair, p)
+    print(f"{len(p)} jours échantillonnés, {int(p['price'].isna().sum())} sans transaction")
+
+
 def cmd_quality(a, s: Settings) -> None:
     df = storage.load(s.data_dir, "ohlc", a.pair, a.interval)
     print(check_ohlc(df, a.interval).summary())
@@ -154,6 +166,8 @@ def main(argv: list[str] | None = None) -> None:
     f = sub.add_parser("fetch-ohlc"); f.add_argument("--pair", default="XBTEUR"); f.add_argument("--interval", type=int, default=1440)
     t = sub.add_parser("fetch-trades"); t.add_argument("--pair", default="XBTEUR"); t.add_argument("--since"); t.add_argument("--until"); t.add_argument("--max-pages", type=int)
     b = sub.add_parser("build-bars"); b.add_argument("--pair", default="XBTEUR"); b.add_argument("--interval", type=int, default=60)
+    ds = sub.add_parser("fetch-daily-sampled"); ds.add_argument("--pair", default="XBTEUR"); ds.add_argument("--since", default="2016-01-01")
+    ds.add_argument("--until"); ds.add_argument("--min-interval", type=float, default=0.6)
     q = sub.add_parser("quality"); q.add_argument("--pair", default="XBTEUR"); q.add_argument("--interval", type=int, default=1440)
     r = sub.add_parser("report"); r.add_argument("--pair", default="XBTEUR"); r.add_argument("--interval", type=int, default=1440)
     r.add_argument("--half-spread", default="0.0001"); r.add_argument("--slippage", default="0.0005"); r.add_argument("--holdout", action="store_true"); r.add_argument("--out")
@@ -165,7 +179,7 @@ def main(argv: list[str] | None = None) -> None:
     pp.add_argument("--poll", type=float, default=30.0); pp.add_argument("--max-steps", type=int)
     a = p.parse_args(argv)
     s = Settings.from_env()
-    {"fetch-ohlc": cmd_fetch_ohlc, "fetch-trades": cmd_fetch_trades, "build-bars": cmd_build_bars, "quality": cmd_quality,
+    {"fetch-ohlc": cmd_fetch_ohlc, "fetch-trades": cmd_fetch_trades, "fetch-daily-sampled": cmd_fetch_daily_sampled, "build-bars": cmd_build_bars, "quality": cmd_quality,
      "report": cmd_report, "record": cmd_record, "calibrate": cmd_calibrate, "paper": cmd_paper}[a.cmd](a, s)
 
 
