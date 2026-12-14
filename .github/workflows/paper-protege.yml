@@ -1,0 +1,51 @@
+# Paper trading « exposition protégée » : SIMULATION uniquement.
+# Aucune clé API, aucun secret : seuls les endpoints publics Kraken sont appelés.
+# L'état (positions simulées, journal, statut.md) est versionné sur la branche `paper-state`.
+name: paper-protege
+
+on:
+  schedule:
+    - cron: "17 */2 * * *"   # toutes les 2 heures ; la simulation rattrape les trous via les transactions publiques
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: paper-protege
+  cancel-in-progress: false
+
+jobs:
+  cycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      QTAI_MODE: simulation
+      QTAI_STATE_DIR: state
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Récupérer l'état persistant
+        run: |
+          if git ls-remote --exit-code --heads origin paper-state >/dev/null; then
+            git fetch --depth 1 origin paper-state
+            git worktree add state FETCH_HEAD
+          else
+            git worktree add --detach state
+            (cd state && git checkout --orphan paper-state-new && git rm -rfq .)
+          fi
+      - name: Un cycle de paper trading
+        run: qtai protege once
+      - name: Sauvegarder l'état
+        run: |
+          cd state
+          rm -f protege.lock
+          cp statut.md README.md
+          git add -A
+          git -c user.name="qtai-paper" -c user.email="qtai-paper@users.noreply.github.com" \
+            commit -qm "paper protégé $(date -u +%FT%TZ)" || exit 0
+          git push origin HEAD:refs/heads/paper-state

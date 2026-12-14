@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 (2026-12-14)
+- Stratégie principale « exposition protégée » (`qtai.portfolio`) : BTC/ETH/SOL EUR, filtre SMA(50, 2 %) par paire,
+  poche en cash si tendance baissière, équipondéré (retenu a priori) ou pondéré par l'inverse de la volatilité.
+- Courtier multi-paires en Decimal, backtest portefeuille (taker prudent / maker optimiste), rapport
+  `reports/exposition_protegee_2026-12-14.md` (IC bootstrap du drawdown, épisodes de chute, année par année).
+- Paper trading `qtai protege once|run|statut` : ordres limites simulés (exécution seulement si le marché passe
+  au travers du prix), bascule taker après 4 h, rattrapage via les transactions publiques, statut en français
+  (statut.md, statut.html). Workflow GitHub Actions toutes les 2 h, état sur la branche `paper-state`.
+
 ## 0.2.0 (2026-12-14)
 - Carnet WS : précisions lues sur le canal `instrument` avant souscription au carnet.
 - `record --book` + `calibrate` : spread et impact réels pour remplacer les hypothèses de coûts.

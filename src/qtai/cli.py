@@ -159,6 +159,30 @@ def cmd_paper(a, s: Settings) -> None:
     pt.run(poll_s=a.poll, max_steps=a.max_steps)
 
 
+def cmd_protege(a, s: Settings) -> None:
+    """Paper trading du portefeuille « exposition protégée » (simulation uniquement)."""
+    from .portfolio.paper import PaperConfig, ProtectedPaperTrader
+    from .portfolio.status import write_status
+    assert_simulation()
+    if a.action == "statut":
+        md = write_status(s.state_dir)
+        print(md or "aucun état : lancer d'abord `qtai protege once`")
+        return
+    from .portfolio.instruments import PAIRS, load_instruments
+    rest = KrakenPublicREST()
+    inst = load_instruments(rest, PAIRS)
+    bad = [p for p, i in inst.items() if not i.tradable]
+    if bad:
+        raise SystemExit(f"paires non négociables actuellement : {bad}")
+    cfg = PaperConfig(pairs=PAIRS, weighting=a.weighting)
+    pt = ProtectedPaperTrader(rest, s.state_dir, inst, cfg)
+    if a.action == "once":
+        pt.acquire_lock()
+        print(json.dumps(pt.run_once(), default=str, ensure_ascii=False, indent=1))
+    else:
+        pt.run(poll_s=a.poll, max_steps=a.max_steps)
+
+
 def main(argv: list[str] | None = None) -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     p = argparse.ArgumentParser(prog="qtai", description="QUANTUM TRADER AI - socle (simulation uniquement)")
@@ -177,10 +201,14 @@ def main(argv: list[str] | None = None) -> None:
     pp = sub.add_parser("paper"); pp.add_argument("--pair", default="XBTEUR"); pp.add_argument("--interval", type=int, default=60)
     pp.add_argument("--strategy", choices=["buy_and_hold", "sma"], default="sma"); pp.add_argument("--n", type=int, default=50); pp.add_argument("--band", type=float, default=0.02)
     pp.add_argument("--poll", type=float, default=30.0); pp.add_argument("--max-steps", type=int)
+    pr = sub.add_parser("protege", help="paper trading de l'exposition protégée (BTC/ETH/SOL EUR)")
+    pr.add_argument("action", choices=["once", "run", "statut"]); pr.add_argument("--weighting", choices=["equal", "inv_vol"], default="equal")
+    pr.add_argument("--poll", type=float, default=900.0); pr.add_argument("--max-steps", type=int)
     a = p.parse_args(argv)
     s = Settings.from_env()
     {"fetch-ohlc": cmd_fetch_ohlc, "fetch-trades": cmd_fetch_trades, "fetch-daily-sampled": cmd_fetch_daily_sampled, "build-bars": cmd_build_bars, "quality": cmd_quality,
-     "report": cmd_report, "record": cmd_record, "calibrate": cmd_calibrate, "paper": cmd_paper}[a.cmd](a, s)
+     "report": cmd_report, "record": cmd_record, "calibrate": cmd_calibrate, "paper": cmd_paper,
+     "protege": cmd_protege}[a.cmd](a, s)
 
 
 if __name__ == "__main__":
