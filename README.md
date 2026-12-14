@@ -14,13 +14,13 @@ Les 3 cryptos sont en tendance baissière : le robot reste à l'abri en euros et
 
 | | Robot | Achat simple |
 |---|---|---|
-| Valeur aujourd'hui | **1 000,00 €** | 991,09 € |
-| Gain / perte | +0,00 % | −0,89 % |
+| Valeur aujourd'hui | **1 000,00 €** | 991,40 € |
+| Gain / perte | +0,00 % | −0,86 % |
 | Pire baisse | 0,0 % | −0,0 % |
 
 Départ : 1 000,00 € le 14 décembre à 19 h 41. En euros : 1 000,00 €. Frais payés : 0,00 €.
 
-Trop tôt pour comparer : l'écart actuel (8,91 €) vient surtout des frais payés par l'achat simple le premier jour (0,8 % par crypto) et de quelques heures de variation des prix.
+Trop tôt pour comparer : l'écart actuel (8,60 €) vient surtout des frais payés par l'achat simple le premier jour (0,8 % par crypto) et de quelques heures de variation des prix.
 
 ![Courbe : robot contre achat simple](tableau_courbe.svg)
 
@@ -28,9 +28,9 @@ Trop tôt pour comparer : l'écart actuel (8,91 €) vient surtout des frais p
 
 ![Distance de chaque crypto à son seuil](tableau_signaux.svg)
 
-- **Bitcoin** : ⚪ en cash. Prix 43 505 €. Achat si le prix de clôture du jour dépasse **59 529 €** (+36,8 % par rapport à maintenant).
+- **Bitcoin** : ⚪ en cash. Prix 43 518 €. Achat si le prix de clôture du jour dépasse **59 529 €** (+36,8 % par rapport à maintenant).
 - **Ether** : ⚪ en cash. Prix 1 346 €. Achat si le prix de clôture du jour dépasse **1 718 €** (+27,6 % par rapport à maintenant).
-- **Solana** : ⚪ en cash. Prix 53,13 €. Achat si le prix de clôture du jour dépasse **71,21 €** (+34,0 % par rapport à maintenant).
+- **Solana** : ⚪ en cash. Prix 53,16 €. Achat si le prix de clôture du jour dépasse **71,21 €** (+34,0 % par rapport à maintenant).
 
 ## 🧾 Derniers mouvements
 
@@ -59,9 +59,9 @@ Mise à jour : 2026-12-14 18:53 UTC. Démarré le 2026-12-14 18:41 UTC (0.0 jour
 
 | | Portefeuille protégé | Buy-and-hold équipondéré |
 |---|---|---|
-| Valeur | 1 000,00 € | 991,09 € |
-| Performance depuis le début | +0,00 % | -0,89 % |
-| Drawdown actuel | +0,00 % | -0,03 % |
+| Valeur | 1 000,00 € | 991,40 € |
+| Performance depuis le début | +0,00 % | -0,86 % |
+| Drawdown actuel | +0,00 % | -0,00 % |
 | Drawdown maximal | +0,00 % | -0,03 % |
 
 Cash : 1 000,00 €. Frais payés : 0,00 €. Ordres exécutés : 0 (dont 0 en maker).
@@ -70,9 +70,9 @@ Cash : 1 000,00 €. Frais payés : 0,00 €. Ordres exécutés : 0 (dont 0 en m
 
 | Paire | Quantité | Prix | Valeur | Poids | Cible | Tendance (SMA 50, bande 2 %) | Prochain signal |
 |---|---|---|---|---|---|---|---|
-| BTC/EUR | 0 | 43 504,75 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 59 529,16 € (+34,88 % vs clôture) |
-| ETH/EUR | 0 | 1 345,87 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 1 717,56 € (+26,00 % vs clôture) |
-| SOL/EUR | 0 | 53,13 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 71,21 € (+33,54 % vs clôture) |
+| BTC/EUR | 0 | 43 517,65 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 59 529,16 € (+34,88 % vs clôture) |
+| ETH/EUR | 0 | 1 346,23 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 1 717,56 € (+26,00 % vs clôture) |
+| SOL/EUR | 0 | 53,16 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 71,21 € (+33,54 % vs clôture) |
 
 Dernière décision : protege:2026-12-14 (bougie du 2026-12-13), phase done.
 
