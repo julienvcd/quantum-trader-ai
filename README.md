@@ -3,6 +3,9 @@
 Socle de recherche et de simulation pour Kraken Spot. **Simulation uniquement** :
 aucun code d'ordre réel, aucun endpoint privé, aucune clé API requise.
 
+**Tableau de bord du paper trading** (mis à jour toutes les 2 h, lisible sur téléphone) :
+[ouvrir](https://github.com/julienvcd/quantum-trader-ai/tree/paper-state).
+
 ## Ce que contient ce socle
 
 | Module | Rôle |
