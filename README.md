@@ -21,6 +21,7 @@ aucun code d'ordre réel, aucun endpoint privé, aucune clé API requise.
 | `backtest/metrics.py` | Métriques nettes, bootstrap par blocs, Deflated Sharpe Ratio |
 | `backtest/walkforward.py` | Walk-forward + holdout final réservé |
 | `strategies/baselines.py` | Buy-and-hold, cash, tendance SMA avec hystérésis, momentum |
+| `portfolio/` | Stratégie principale « exposition protégée » : stratégie, courtier multi-paires, backtest, paper trading, statut |
 | `paper/loop.py` | Paper trading sur données Kraken réelles, état persistant, verrou mono-instance |
 
 ## Installation
@@ -41,6 +42,9 @@ qtai fetch-trades --pair XBTEUR --since 2024-01-01 # historique complet, lent (1
 qtai build-bars --pair XBTEUR --interval 60
 qtai record --symbols BTC/EUR ETH/EUR --book --seconds 3600 # flux brut + échantillons du carnet
 qtai calibrate --notional 1000                      # spread et impact réels -> CostModel
+qtai protege once                                   # un cycle de paper trading de l'exposition protégée
+qtai protege run --poll 900                         # en boucle
+qtai protege statut                                 # statut en français (state/statut.md, state/statut.html)
 qtai paper --pair XBTEUR --interval 60 --strategy sma --n 50 --band 0.02
 ```
 
