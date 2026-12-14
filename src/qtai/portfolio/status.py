@@ -124,10 +124,13 @@ def _svg_lines(series: list[tuple[str, str, list[float]]], times: list[str], h: 
     w, pl, pr, pt, pb = 760, 64, 16, 12, 28
     vals = [v for _, _, s in series for v in s]
     lo, hi = min(vals), max(vals)
-    if hi - lo < 1e-9:
+    if pct_axis:  # drawdown : axe de min(creux, -5 %) à 0
+        lo, hi = min(lo * 1.1, -0.05), 0.0
+    elif hi - lo < 1e-9:
         lo, hi = lo - 1, hi + 1
-    pad = (hi - lo) * 0.08
-    lo, hi = lo - pad, (hi + pad if not pct_axis else max(hi + pad, 0))
+    if not pct_axis:
+        pad = (hi - lo) * 0.08
+        lo, hi = lo - pad, hi + pad
     n = len(times)
     x = (lambda i: pl + (w - pl - pr) * (i / max(n - 1, 1)))
     y = (lambda v: pt + (h - pt - pb) * (1 - (v - lo) / (hi - lo)))
