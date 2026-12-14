@@ -1,0 +1,105 @@
+{
+ "version": 1,
+ "mode": "simulation",
+ "config": {
+  "pairs": [
+   "XBTEUR",
+   "ETHEUR",
+   "SOLEUR"
+  ],
+  "weighting": "equal",
+  "n": 50,
+  "band": 0.02,
+  "rebalance_band": "0.10"
+ },
+ "started_at": "2026-12-14T18:41:54.122398+00:00",
+ "last_bar": "2026-12-13T00:00:00+00:00",
+ "decision": {
+  "id": "protege:2026-12-14",
+  "bar": "2026-12-13T00:00:00+00:00",
+  "targets": {
+   "XBTEUR": 0.0,
+   "ETHEUR": 0.0,
+   "SOLEUR": 0.0
+  },
+  "signals": {
+   "XBTEUR": 0.0,
+   "ETHEUR": 0.0,
+   "SOLEUR": 0.0
+  },
+  "phase": "done",
+  "closes": {
+   "XBTEUR": 44135.1,
+   "ETHEUR": 1363.11,
+   "SOLEUR": 53.32
+  },
+  "seuil_achat": {
+   "XBTEUR": 59529.164520000006,
+   "ETHEUR": 1717.5557640000002,
+   "SOLEUR": 71.205588
+  },
+  "seuil_vente": {
+   "XBTEUR": 57194.68748000001,
+   "ETHEUR": 1650.200636,
+   "SOLEUR": 68.41321200000002
+  }
+ },
+ "pending": [],
+ "signals": {
+  "XBTEUR": 0.0,
+  "ETHEUR": 0.0,
+  "SOLEUR": 0.0
+ },
+ "broker": {
+  "cash": "1000",
+  "positions": {},
+  "initial_cash": "1000",
+  "fees_paid": "0",
+  "fills": []
+ },
+ "bh": {
+  "cash": "0.000189137156567680000",
+  "positions": {
+   "XBTEUR": "0.00759393",
+   "ETHEUR": "0.24520302",
+   "SOLEUR": "6.22390841"
+  },
+  "initial_cash": "1000",
+  "fees_paid": "7.936506435419392320000",
+  "fills": [
+   {
+    "ts": "2026-12-14T18:41:54.122398+00:00",
+    "fill_id": "bh:XBTEUR",
+    "pair": "XBTEUR",
+    "side": "buy",
+    "qty": "0.00759393",
+    "price": "43546.312120000",
+    "fee": "2.645501167979452800000",
+    "fee_rate": "0.0080",
+    "liquidity": "taker"
+   },
+   {
+    "ts": "2026-12-14T18:41:54.122398+00:00",
+    "fill_id": "bh:ETHEUR",
+    "pair": "ETHEUR",
+    "side": "buy",
+    "qty": "0.24520302",
+    "price": "1348.628692000",
+    "fee": "2.645502625096398720000",
+    "fee_rate": "0.0080",
+    "liquidity": "taker"
+   },
+   {
+    "ts": "2026-12-14T18:41:54.122398+00:00",
+    "fill_id": "bh:SOLEUR",
+    "pair": "SOLEUR",
+    "side": "buy",
+    "qty": "6.22390841",
+    "price": "53.131860000",
+    "fee": "2.645502642343540800000",
+    "fee_rate": "0.0080",
+    "liquidity": "taker"
+   }
+  ]
+ }
+}
