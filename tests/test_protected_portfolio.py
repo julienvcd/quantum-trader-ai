@@ -207,3 +207,18 @@ def test_dashboard_simple_lisible(tmp_path):
     nxt = _prochaine_maj(pd.Timestamp("2026-12-14T18:41Z"))
     assert nxt == pd.Timestamp("2026-12-14T20:17Z")
     assert _prochaine_maj(pd.Timestamp("2026-12-14T18:10Z")) == pd.Timestamp("2026-12-14T18:17Z")
+
+
+def test_app_json_simulation_sans_secret(tmp_path):
+    """etat_app.json : données de l'application publique = chiffres de simulation uniquement."""
+    import json
+
+    rest = FakeREST()
+    _trader(tmp_path, rest).run_once()
+    d = json.loads((tmp_path / "etat_app.json").read_text())
+    assert d["mode"] == "simulation" and d["etat"]["code"] in ("cash", "investi", "partiel")
+    assert {c["code"] for c in d["cryptos"]} == {"A", "B"}
+    assert len(d["courbe"]["t"]) == len(d["courbe"]["robot"]) == len(d["courbe"]["achat_simple"]) >= 1
+    texte = json.dumps(d).lower()
+    for interdit in ("api_key", "secret", "token", "fill_id", "deadline_ns"):
+        assert interdit not in texte
