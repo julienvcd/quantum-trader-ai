@@ -57,7 +57,9 @@ def summarize_state(state_dir: Path) -> dict | None:
         pos_rows.append({"paire": NAMES.get(p, p), "quantite": f"{q.normalize()}", "prix": _eur(prices[p]), "valeur": _eur(v),
                          "poids": _pc(float(v / total) if total else 0, False), "cible": _pc(float(targets.get(p, 0)), False),
                          "tendance": "haussière (investi)" if signals.get(p, 0) >= 1 else "baissière (cash)",
-                         "seuil": _seuil(dec, p, signals.get(p, 0) >= 1)})
+                         "seuil": _seuil(dec, p, signals.get(p, 0) >= 1),
+                         "code": p, "investi": signals.get(p, 0) >= 1, "px": float(prices[p]), "val": float(v),
+                         "seuil_achat": (dec.get("seuil_achat") or {}).get(p), "seuil_vente": (dec.get("seuil_vente") or {}).get(p)})
     fills = st["broker"]["fills"]
     started = pd.Timestamp(st["started_at"])
     days = (eq["ts"].iloc[-1] - started).total_seconds() / 86400
@@ -88,7 +90,7 @@ def _journal_alerts(state_dir: Path, n: int = 5) -> list[dict]:
     return out[-n:]
 
 
-def render_markdown(s: dict, alerts: list[dict]) -> str:
+def render_details_markdown(s: dict, alerts: list[dict]) -> str:
     L = ["# Exposition crypto protégée : statut du paper trading", "",
          "> **SIMULATION** : aucun ordre réel, aucune clé API. Données publiques Kraken réelles.", "",
          f"Mise à jour : {s['maj']:%Y-%m-%d %H:%M} UTC. Démarré le {s['debut']:%Y-%m-%d %H:%M} UTC ({s['jours']:.1f} jours).", "",
@@ -207,7 +209,10 @@ def write_status(state_dir: Path) -> str | None:
     s = summarize_state(state_dir)
     if s is None:
         return None
-    md = render_markdown(s, _journal_alerts(state_dir))
+    alerts = _journal_alerts(state_dir)
+    details = render_details_markdown(s, alerts)
+    from .dashboard import write_dashboard
+    md = write_dashboard(s, alerts, details, Path(state_dir))
     Path(state_dir, "statut.md").write_text(md)
-    Path(state_dir, "statut.html").write_text(render_html(s, md))
+    Path(state_dir, "statut.html").write_text(render_html(s, details))
     return md

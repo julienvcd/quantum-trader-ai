@@ -186,3 +186,24 @@ def test_paper_live_mode_forbidden_and_lock(tmp_path, monkeypatch):
 
 def test_status_written_without_state(tmp_path):
     assert write_status(tmp_path) is None
+
+
+def test_dashboard_simple_lisible(tmp_path):
+    """Tableau de bord mobile : phrase d'état, comparaison, seuils, images SVG, pas de donnée inventée."""
+    from qtai.portfolio.dashboard import _prochaine_maj
+
+    rest = FakeREST()
+    pt = _trader(tmp_path, rest)
+    pt.run_once()
+    md = (tmp_path / "statut.md").read_text()
+    assert md.startswith("# Mon robot crypto (simulation)")
+    assert "Argent fictif" in md and "En ce moment" in md and "Achat simple" in md
+    assert "tableau_courbe.svg" in md and "tableau_signaux.svg" in md
+    assert "Détail technique" in md  # l'ancien tableau complet reste disponible
+    for f in ("tableau_courbe.svg", "tableau_signaux.svg"):
+        svg = (tmp_path / f).read_text()
+        assert svg.startswith("<svg") and svg.endswith("</svg>")
+    # cron "17 */2 * * *" : prochaine exécution à l'heure paire suivante, minute 17
+    nxt = _prochaine_maj(pd.Timestamp("2026-12-14T18:41Z"))
+    assert nxt == pd.Timestamp("2026-12-14T20:17Z")
+    assert _prochaine_maj(pd.Timestamp("2026-12-14T18:10Z")) == pd.Timestamp("2026-12-14T18:17Z")

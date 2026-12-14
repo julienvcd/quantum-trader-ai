@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 (2026-12-14)
+- Tableau de bord simple pour téléphone (`qtai.portfolio.dashboard`) : le README de la branche `paper-state`
+  dit en une phrase ce que fait le robot, compare au simple achat, explique crypto par crypto la distance
+  au seuil d'achat ou de vente, liste les derniers ordres et les alertes. Deux images SVG (courbe, seuils).
+  Heures en heure de Paris. L'ancien tableau complet reste dans « Détail technique ».
+
 ## 0.3.0 (2026-12-14)
 - Stratégie principale « exposition protégée » (`qtai.portfolio`) : BTC/ETH/SOL EUR, filtre SMA(50, 2 %) par paire,
   poche en cash si tendance baissière, équipondéré (retenu a priori) ou pondéré par l'inverse de la volatilité.
