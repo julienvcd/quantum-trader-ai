@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mon robot crypto</title>
+<meta name="claude:search" content="Application de suivi d'un robot crypto en simulation : valeur du portefeuille comparée à un achat simple, courbe, position de chaque crypto par rapport à son seuil d'achat ou de vente, derniers ordres. Écran unique pensé pour téléphone, bandeau de couleur selon l'état.">
+<meta name="theme-color" content="#00a86b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Robot crypto">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#eef7f2);--mute:light-dark(#5b605d,#9fb3a8);--line:light-dark(#e3e6e4,#1d3329);--em:#00a86b;--pink:light-dark(#ffd6e0,#3a1d26);--gray:light-dark(#d9dcda,#2a3d34);--bh:#e8772e;--band:var(--em);--bandink:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+body.cash{--band:light-dark(#2b2f2d,#0f2a1e)}body.partiel{--band:#0a7f55}
+header{background:var(--band);color:var(--bandink);padding:calc(20px + env(safe-area-inset-top)) 20px 26px}
+.wrap{max-width:640px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+.pill{background:var(--pink);color:light-dark(#5a1230,#ffd6e0);border-radius:99px;padding:3px 10px;font-weight:600;font-size:13px}
+h1{font-size:clamp(32px,9vw,46px);line-height:1.05;margin:18px 0 10px;font-weight:800}
+header p{margin:0;opacity:.92;max-width:60ch}
+.maj{margin-top:14px;font-size:14px;opacity:.85}
+.stale{background:var(--pink);color:light-dark(#5a1230,#ffd6e0);padding:10px 14px;border-radius:10px;margin-top:14px;font-weight:600;display:none}
+main{padding:0 20px calc(30px + env(safe-area-inset-bottom))}
+section{padding:22px 0;border-bottom:1px solid var(--line)}
+h2{font-size:20px;margin:0 0 12px;font-weight:800}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.box{padding:14px;border-radius:12px;background:light-dark(#f3f6f4,#0b2219)}
+.box .lab{font-size:14px;color:var(--mute)}
+.box .big{font-size:clamp(26px,7.5vw,34px);font-weight:800;line-height:1.1;margin:4px 0}
+.box .sm{font-size:14px;color:var(--mute)}
+.robot{box-shadow:inset 4px 0 0 var(--em)}.bhb{box-shadow:inset 4px 0 0 var(--bh)}
+.verdict{margin:14px 0 0}
+svg{display:block;width:100%;height:200px;margin-top:14px}
+.leg{display:flex;gap:16px;font-size:14px;color:var(--mute);margin-top:10px}
+.leg i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.crypto{padding:12px 0}
+.crypto+.crypto{border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.name{font-weight:800;font-size:18px}
+.tag{font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--gray)}
+.tag.on{background:var(--em);color:#fff}
+.bar{height:12px;border-radius:6px;background:var(--gray);margin:10px 0 6px;overflow:hidden}
+.bar b{display:block;height:100%;border-radius:6px;background:light-dark(#7b827e,#7f978b)}
+.bar b.on{background:var(--em)}
+.why{font-size:15px;color:var(--mute)}
+ul{margin:0;padding-left:20px}li{margin:4px 0}
+details{padding:18px 0}summary{font-weight:800;font-size:18px;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details li{color:var(--mute)}
+button{font:inherit;font-weight:600;background:var(--em);color:#fff;border:0;border-radius:12px;min-height:48px;padding:0 20px;width:100%;margin-top:22px;cursor:pointer}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--bh);outline-offset:2px}
+.muted{color:var(--mute);font-size:14px}
+</style>
+</head>
+<body class="cash">
+<header><div class="wrap">
+ <div class="top"><span>Mon robot crypto</span><span class="pill">Argent fictif</span></div>
+ <h1 id="titre">Chargement…</h1>
+ <p id="explication">Lecture des derniers résultats de la simulation.</p>
+ <div class="maj" id="maj"></div>
+ <div class="stale" id="stale">Pas de mise à jour depuis plus de 6 heures : la simulation est peut-être arrêtée.</div>
+</div></header>
+<main><div class="wrap">
+ <section>
+  <h2>Mon argent</h2>
+  <div class="duo">
+   <div class="box robot"><div class="lab">Robot</div><div class="big" id="vRobot">–</div><div class="sm" id="pRobot"></div></div>
+   <div class="box bhb"><div class="lab">Achat simple</div><div class="big" id="vBh">–</div><div class="sm" id="pBh"></div></div>
+  </div>
+  <p class="muted">Achat simple : si j'avais acheté les 3 cryptos le premier jour sans plus rien toucher.</p>
+  <p class="verdict" id="verdict"></p>
+  <svg id="chart" role="img" aria-label="Valeur du robot comparée à l'achat simple"></svg>
+  <div class="leg"><span><i style="background:var(--em)"></i>Robot</span><span><i style="background:var(--bh)"></i>Achat simple</span></div>
+  <p class="muted" id="detail"></p>
+ </section>
+ <section>
+  <h2>Pourquoi cette position ?</h2>
+  <div id="cryptos"></div>
+ </section>
+ <section>
+  <h2>Derniers mouvements</h2>
+  <div id="ordres"></div>
+ </section>
+ <section>
+  <h2>Santé</h2>
+  <div id="sante"></div>
+ </section>
+ <details>
+  <summary>Comment ça marche</summary>
+  <ul>
+   <li>Chaque jour, pour chaque crypto, le robot compare le prix de clôture à sa moyenne des 50 derniers jours. Au-dessus de la moyenne + 2 %, il achète. Sous la moyenne − 2 %, il revend et garde des euros. Entre les deux, il ne fait rien.</li>
+   <li>Le but n'est pas de gagner plus que le marché, mais de moins perdre pendant les grosses chutes. Dans le backtest BTC + ETH 2016-2026 (frais compris), la pire baisse a été d'environ −56 % au lieu de −90 % pour l'achat simple.</li>
+   <li>Barre grise : en cash, sa longueur montre la hausse nécessaire pour racheter. Barre verte : investi, sa longueur montre la marge avant la vente. Les barres sont plafonnées à 50 %.</li>
+   <li>Quelques semaines de simulation vérifient que tout fonctionne, pas que la stratégie est bonne.</li>
+  </ul>
+ </details>
+ <button id="refresh" type="button">Actualiser</button>
+ <p class="muted" id="src"></p>
+</div></main>
+<script>
+{
+const $=id=>document.getElementById(id);const TZ='Europe/Paris';
+const nb=(v,d=2)=>v==null?'n.d.':v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const eur=(v,d)=>v==null?'n.d.':nb(v,d==null?(Math.abs(v)>=1000?0:2):d)+' €';
+const pc=(v,s=true,d=1)=>v==null?'n.d.':(s&&v>0?'+':'')+nb(100*v,d).replace('-','−')+' %';
+const quand=iso=>{const t=new Date(iso);return t.toLocaleString('fr-FR',{timeZone:TZ,weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})};
+const depuis=iso=>{const m=Math.round((Date.now()-new Date(iso))/60000);if(m<1)return 'à l’instant';if(m<60)return 'il y a '+m+' min';const h=Math.floor(m/60);if(h<48)return 'il y a '+h+' h'+(m%60?' '+String(m%60).padStart(2,'0'):'');return 'il y a '+Math.floor(h/24)+' jours'};
+const txt=(el,s)=>{el.textContent=s;return el};
+const mk=(tag,cls,s)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(s!=null)e.textContent=s;return e};
+let D=null;
+function draw(){
+ const svg=$('chart');if(!D)return;const c=D.courbe;const w=svg.clientWidth||320,h=200,pl=8,pr=8,pt=10,pb=22;
+ while(svg.firstChild)svg.removeChild(svg.firstChild);svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const ns='http://www.w3.org/2000/svg';const add=(t,a,s)=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);if(s!=null)e.textContent=s;svg.appendChild(e);return e};
+ const css=getComputedStyle(document.body);
+ if(c.t.length<2){add('text',{x:w/2,y:h/2,'text-anchor':'middle',fill:css.getPropertyValue('--mute'),'font-size':14},'La courbe apparaîtra après quelques mises à jour.');return}
+ const all=c.robot.concat(c.achat_simple,[D.capital_initial]);let lo=Math.min(...all),hi=Math.max(...all);const pad=Math.max((hi-lo)*.12,D.capital_initial*.01);lo-=pad;hi+=pad;
+ const n=c.t.length,x=i=>pl+(w-pl-pr)*i/(n-1),y=v=>pt+(h-pt-pb)*(1-(v-lo)/(hi-lo));
+ add('line',{x1:pl,x2:w-pr,y1:y(D.capital_initial),y2:y(D.capital_initial),stroke:css.getPropertyValue('--mute'),'stroke-dasharray':'4 4','stroke-width':1});
+ add('text',{x:w-pr,y:y(D.capital_initial)-6,'text-anchor':'end',fill:css.getPropertyValue('--mute'),'font-size':13},'départ '+eur(D.capital_initial,0));
+ for(const [k,col] of [['achat_simple','#e8772e'],['robot','#00a86b']]){add('polyline',{points:c[k].map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' '),fill:'none',stroke:col,'stroke-width':2.5,'stroke-linejoin':'round'});add('circle',{cx:x(n-1),cy:y(c[k][n-1]),r:4,fill:col})}
+ const f=s=>new Date(s).toLocaleDateString('fr-FR',{timeZone:TZ,day:'numeric',month:'short'});
+ add('text',{x:pl,y:h-4,fill:css.getPropertyValue('--mute'),'font-size':13},f(c.t[0]));add('text',{x:w-pr,y:h-4,'text-anchor':'end',fill:css.getPropertyValue('--mute'),'font-size':13},f(c.t[n-1]));
+}
+function render(d){
+ D=d;document.body.className=d.etat.code;
+ txt($('titre'),d.etat.titre.charAt(0).toUpperCase()+d.etat.titre.slice(1));txt($('explication'),d.etat.explication);
+ txt($('maj'),'Mis à jour '+depuis(d.maj)+' ('+quand(d.maj)+'). Prochaine mise à jour vers '+new Date(d.prochaine_maj).toLocaleTimeString('fr-FR',{timeZone:TZ,hour:'2-digit',minute:'2-digit'})+'.');
+ $('stale').style.display=(Date.now()-new Date(d.maj))>6*3600e3?'block':'none';
+ txt($('vRobot'),eur(d.robot,2));txt($('pRobot'),pc(d.perf,true,2)+' · pire baisse '+pc(d.pire_baisse,false));
+ txt($('vBh'),eur(d.achat_simple,2));txt($('pBh'),pc(d.perf_achat_simple,true,2)+' · pire baisse '+pc(d.pire_baisse_achat_simple,false));
+ txt($('verdict'),d.verdict);
+ txt($('detail'),'Départ : '+eur(d.capital_initial,2)+' le '+new Date(d.debut).toLocaleDateString('fr-FR',{timeZone:TZ,day:'numeric',month:'long'})+'. En euros : '+eur(d.cash,2)+'. Frais payés : '+eur(d.frais,2)+'. Ordres : '+d.n_ordres+'.');
+ const cr=$('cryptos');cr.replaceChildren();
+ for(const c of d.cryptos){
+  const b=mk('div','crypto');const r=mk('div','row');r.append(mk('span','name',c.nom),mk('span','tag'+(c.investi?' on':''),c.investi?'détenu · '+eur(c.valeur,2):'en cash'));b.append(r);
+  const bar=mk('div','bar'),fill=mk('b',c.investi?'on':'');fill.style.width=c.distance==null?'0':Math.max(4,Math.min(100,Math.abs(c.distance)/0.5*100))+'%';bar.append(fill);b.append(bar);
+  const seuil=c.investi?c.seuil_vente:c.seuil_achat;
+  b.append(mk('div','why',c.distance==null?'Seuil inconnu (n.d.).':'Prix '+eur(c.prix)+'. '+(c.investi?'Vente si la clôture du jour passe sous '+eur(seuil)+' ('+pc(c.distance)+').':'Achat si la clôture du jour dépasse '+eur(seuil)+' ('+pc(c.distance)+').')));
+  cr.append(b);
+ }
+ const o=$('ordres');o.replaceChildren();
+ if(!d.en_attente.length&&!d.ordres.length)o.append(mk('p','muted','Aucun ordre pour l’instant.'));
+ else{const ul=mk('ul');for(const p of d.en_attente)ul.append(mk('li',null,'En attente : '+p.sens+' de '+p.nom+' à '+eur(Number(p.limite))+' maximum'));
+  for(const f of d.ordres)ul.append(mk('li',null,new Date(f.ts).toLocaleString('fr-FR',{timeZone:TZ,day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' : '+f.sens+' de '+f.nom+' pour '+eur(f.montant,2)+' (frais '+eur(f.frais,2)+')'));o.append(ul)}
+ const s=$('sante');s.replaceChildren();
+ if(!d.alertes.length)s.append(mk('p',null,'Aucune alerte. La simulation tourne toute seule toutes les 2 heures.'));
+ else{const ul=mk('ul');for(const a of d.alertes)ul.append(mk('li',null,new Date(a.ts).toLocaleString('fr-FR',{timeZone:TZ})+' : '+a.message));s.append(ul)}
+ draw();
+}
+async function load(){
+ const emb=document.getElementById('etat-embarque');
+ if(emb){render(JSON.parse(emb.textContent));txt($('src'),'Aperçu figé : données de la simulation au moment de la publication.');return}
+ try{const r=await fetch('etat.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error(r.status);render(await r.json());txt($('src'),'')}
+ catch(e){txt($('titre'),'Données indisponibles');txt($('explication'),'Impossible de lire les résultats ('+e.message+'). Réessaie dans un moment.')}
+}
+$('refresh').addEventListener('click',load);
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+setInterval(()=>{if(D)txt($('maj'),$('maj').textContent.replace(/^Mis à jour [^(]*\(/,'Mis à jour '+depuis(D.maj)+' ('))},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!document.getElementById('etat-embarque'))load()});
+if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+load();
+}
+</script>
+</body>
+</html>

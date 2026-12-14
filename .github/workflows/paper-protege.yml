@@ -49,3 +49,9 @@ jobs:
           git -c user.name="qtai-paper" -c user.email="qtai-paper@users.noreply.github.com" \
             commit -qm "paper protégé $(date -u +%FT%TZ)" || exit 0
           git push origin HEAD:refs/heads/paper-state
+      - name: Publier l'application (chiffres de simulation uniquement)
+        continue-on-error: true   # une panne de l'app ne doit jamais bloquer la simulation
+        env:
+          APP_TOKEN: ${{ secrets.APP_PUBLIE_TOKEN }}
+          APP_REPO: ${{ vars.APP_REPO || 'julienvcd/robot-crypto' }}
+        run: scripts/publier_app.sh state

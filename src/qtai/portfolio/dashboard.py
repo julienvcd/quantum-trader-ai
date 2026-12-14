@@ -218,4 +218,41 @@ def render_dashboard(s: dict, alerts: list[dict], details_md: str) -> str:
 def write_dashboard(s: dict, alerts: list[dict], details_md: str, state_dir: Path) -> str:
     Path(state_dir, "tableau_courbe.svg").write_text(svg_courbe(s))
     Path(state_dir, "tableau_signaux.svg").write_text(svg_signaux(s))
+    import json
+    Path(state_dir, "etat_app.json").write_text(json.dumps(app_payload(s, alerts), ensure_ascii=False, indent=1))
     return render_dashboard(s, alerts, details_md)
+
+
+def app_payload(s: dict, alerts: list[dict], max_points: int = 400) -> dict:
+    """Données de l'application (etat_app.json) : uniquement des chiffres de SIMULATION, aucun secret,
+    aucune donnée inventée (None si une valeur manque)."""
+    eq = s["series"]
+    step = max(1, -(-len(eq) // max_points))
+    pts = eq.iloc[::step]
+    if len(eq) and pts.index[-1] != eq.index[-1]:
+        pts = pd.concat([pts, eq.iloc[[-1]]])
+    icone, titre, explication = _phrase(s)
+    maj = pd.Timestamp(s["maj"])
+    maj = maj if maj.tzinfo else maj.tz_localize("UTC")
+    return {
+        "version": 1, "mode": "simulation",
+        "maj": maj.isoformat(), "prochaine_maj": _prochaine_maj(maj).isoformat(),
+        "debut": pd.Timestamp(s["debut"]).isoformat(), "jours": round(s["jours"], 2),
+        "etat": {"code": {"⚪": "cash", "🟢": "investi", "🟡": "partiel"}[icone], "titre": titre, "explication": explication},
+        "verdict": _verdict(s).replace("**", ""),
+        "capital_initial": s["init"], "robot": round(s["equity"], 2), "achat_simple": round(s["bh"], 2),
+        "perf": s["perf"], "perf_achat_simple": s["perf_bh"], "pire_baisse": s["mdd"], "pire_baisse_achat_simple": s["mdd_bh"],
+        "baisse_actuelle": s["dd"], "cash": round(s["cash"], 2), "frais": round(s["frais"], 2), "n_ordres": s["n_ordres"],
+        "cryptos": [{"code": r["code"], "nom": NOMS.get(r["code"], r["paire"]), "investi": bool(r["investi"]), "prix": r["px"],
+                     "valeur": round(r["val"], 2), "seuil_achat": r.get("seuil_achat"), "seuil_vente": r.get("seuil_vente"),
+                     "distance": _distance(r)} for r in s["positions"]],
+        "en_attente": [{"nom": NOMS.get(o["pair"], o["pair"]), "sens": "achat" if o["side"] == "buy" else "vente",
+                        "quantite": str(o["qty"]), "limite": str(o["limit"])} for o in s["pending"]],
+        "ordres": [{"ts": f["ts"], "nom": NOMS.get(f["pair"], f["pair"]), "sens": "achat" if f["side"] == "buy" else "vente",
+                    "montant": round(float(f["qty"]) * float(f["price"]), 2), "frais": round(float(f["fee"]), 2)}
+                   for f in reversed(s["fills"][-10:])],
+        "alertes": [{"ts": a["ts"], "message": a.get("message") or a.get("erreur")} for a in alerts],
+        "courbe": {"t": [pd.Timestamp(t).isoformat() for t in pts["ts"]],
+                   "robot": [round(float(v), 2) for v in pts["equity"]],
+                   "achat_simple": [round(float(v), 2) for v in pts["bh_equity"]]},
+    }
