@@ -36,7 +36,8 @@ class AlreadyRunning(RuntimeError):
 
 class PaperTrader:
     def __init__(self, rest: KrakenPublicREST, pair: str, interval_min: int, strategy, state_dir: Path,
-                 initial_cash: Decimal = Decimal("1000"), costs: CostModel | None = None, max_quote_age_s: float = 10.0) -> None:
+                 initial_cash: Decimal = Decimal("1000"), costs: CostModel | None = None, max_quote_age_s: float = 10.0,
+                 broker_kwargs: dict | None = None) -> None:
         assert_simulation()
         self.rest = rest
         self.pair = pair
@@ -50,7 +51,7 @@ class PaperTrader:
         self.max_quote_age_s = max_quote_age_s
         self.state_path = self.state_dir / f"paper_{pair}_{strategy.name}.json"
         self.journal_path = self.state_dir / f"paper_{pair}_{strategy.name}.jsonl"
-        self.broker = SimBroker(cash=initial_cash, costs=self.costs)
+        self.broker = SimBroker(cash=initial_cash, costs=self.costs, **(broker_kwargs or {}))
         self.last_bar: pd.Timestamp | None = None
         self.history = pd.DataFrame()
         self._lock_fh = None

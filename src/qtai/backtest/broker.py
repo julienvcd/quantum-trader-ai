@@ -49,6 +49,7 @@ class SimBroker:
     costs: CostModel = field(default_factory=CostModel)
     qty_decimals: int = 8
     min_cost: Decimal = D("0.5")  # costmin Kraken typique en EUR ; à lire via AssetPairs
+    min_qty: Decimal = ZERO  # ordermin Kraken (en base) ; en dessous, l'ordre serait rejeté
     min_rebalance: Decimal = D("0.05")  # n'ajuste pas l'exposition pour moins de 5 points
     position: Decimal = ZERO
     fills: list[Fill] = field(default_factory=list)
@@ -101,8 +102,8 @@ class SimBroker:
                 qty = ((self.position * ref_price - eq * target) / ref_price).quantize(q, rounding=ROUND_DOWN)
             qty = min(qty, self.position)
             side = "sell"
-        if qty <= 0 or qty * price < self.min_cost:
-            return None
+        if qty <= 0 or qty * price < self.min_cost or qty < self.min_qty:
+            return None  # Kraken rejetterait l'ordre ; un reliquat (« dust ») peut subsister
         notional = qty * price
         fee = notional * fee_rate
         if side == "buy":

@@ -20,6 +20,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any, AsyncIterator, Callable
 
+from .instruments import Instrument, from_ws_instrument
 from .orderbook import ChecksumMismatch, OrderBook
 
 log = logging.getLogger(__name__)
@@ -83,6 +84,8 @@ class KrakenPublicWS:
         self.url = url
         self._connect = connect
         self.books: dict[str, OrderBook] = {}
+        self.instruments: dict[str, Instrument] = {}
+        self._book_pending = False
         self.budget = ConnectionBudget()
         self._req = 0
         self.reconnects = 0
@@ -94,9 +97,12 @@ class KrakenPublicWS:
     async def _subscribe_all(self, ws) -> None:
         for ch in self.channels:
             if ch == "book":
-                if not self.precisions:
-                    raise ValueError("le canal book exige les précisions (décimales prix/lot) par symbole")
-                await ws.send(subscribe_msg("book", self.symbols, self._next_req(), depth=self.book_depth))
+                if all(s in self.precisions for s in self.symbols):
+                    await ws.send(subscribe_msg("book", self.symbols, self._next_req(), depth=self.book_depth))
+                else:
+                    # précisions officielles d'abord (canal instrument), le carnet ensuite
+                    self._book_pending = True
+                    await ws.send(json.dumps({"method": "subscribe", "params": {"channel": "instrument"}, "req_id": self._next_req()}))
             elif ch == "ticker":
                 await ws.send(subscribe_msg("ticker", self.symbols, self._next_req(), event_trigger="bbo"))
             else:
@@ -143,7 +149,21 @@ class KrakenPublicWS:
                             if msg.get("method") == "subscribe" and msg.get("success") is False:
                                 log.error("souscription refusée: %s", msg.get("error"))
                             continue
-                        evt = WSEvent(ch, msg.get("type", ""), msg["data"], received, msg)
+                        data = msg["data"]
+                        if ch == "instrument":
+                            pairs = data.get("pairs", []) if isinstance(data, dict) else []
+                            for p in pairs:
+                                inst = from_ws_instrument(p)
+                                self.instruments[inst.symbol] = inst
+                                self.precisions[inst.symbol] = (inst.price_decimals, inst.qty_decimals)
+                            if self._book_pending and all(s in self.precisions for s in self.symbols):
+                                self._book_pending = False
+                                await ws.send(subscribe_msg("book", self.symbols, self._next_req(), depth=self.book_depth))
+                            elif self._book_pending and pairs:
+                                missing = [s for s in self.symbols if s not in self.precisions]
+                                raise ValueError(f"symboles absents du canal instrument: {missing}")
+                            continue
+                        evt = WSEvent(ch, msg.get("type", ""), data if isinstance(data, list) else [data], received, msg)
                         if ch == "book":
                             try:
                                 self._handle_book(evt)

@@ -12,6 +12,8 @@ aucun code d'ordre réel, aucun endpoint privé, aucune clé API requise.
 | `exchange/orderbook.py` | Carnet L2 avec vérification CRC32 (algorithme officiel v2) |
 | `data/storage.py` | Parquet partitionné + DuckDB, écritures atomiques, dédoublonnage |
 | `data/quality.py` | Trous, doublons, non-monotonie, OHLC incohérent, valeurs aberrantes, bougie reçue avant sa clôture |
+| `data/calibration.py` | Coût d'exécution réel mesuré sur le carnet (demi-spread, impact par taille d'ordre) |
+| `exchange/instruments.py` | Précisions et minimums officiels (AssetPairs REST, canal instrument WS) |
 | `data/bars.py` | Bougies reconstruites depuis les transactions, sans bougie inventée |
 | `backtest/costs.py` | Grille de frais Kraken Pro (vérifiée le 2026-12-14), spread, slippage |
 | `backtest/broker.py` | Courtier simulé en Decimal, idempotent, conservation comptable vérifiée |
@@ -37,7 +39,8 @@ qtai quality    --pair XBTEUR --interval 1440
 qtai report     --pair XBTEUR --interval 1440 --out rapport.md
 qtai fetch-trades --pair XBTEUR --since 2024-01-01 # historique complet, lent (1 req/s)
 qtai build-bars --pair XBTEUR --interval 60
-qtai record --symbols BTC/EUR ETH/EUR --seconds 600 # flux WebSocket brut horodaté
+qtai record --symbols BTC/EUR ETH/EUR --book --seconds 3600 # flux brut + échantillons du carnet
+qtai calibrate --notional 1000                      # spread et impact réels -> CostModel
 qtai paper --pair XBTEUR --interval 60 --strategy sma --n 50 --band 0.02
 ```
 
