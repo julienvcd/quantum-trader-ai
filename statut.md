@@ -1,6 +1,6 @@
 # Mon robot crypto (simulation)
 
-**Mis à jour le mercredi 16 décembre à 14 h 17** (heure de Paris). Prochaine mise à jour vers 15 h 17. Si cette date a plus de 6 heures, la simulation est probablement arrêtée.
+**Mis à jour le mercredi 16 décembre à 16 h 03** (heure de Paris). Prochaine mise à jour vers 17 h 17. Si cette date a plus de 6 heures, la simulation est probablement arrêtée.
 
 > 🧪 **Argent fictif.** Aucun ordre réel, aucune clé API. Seuls les prix publics de Kraken sont réels.
 
@@ -14,13 +14,13 @@ Les 3 cryptos sont en tendance baissière : le robot reste à l'abri en euros et
 
 | | Robot | Achat simple |
 |---|---|---|
-| Valeur aujourd'hui | **1 000,00 €** | 946,10 € |
-| Gain / perte | +0,00 % | −5,39 % |
-| Pire baisse | 0,0 % | −5,0 % |
+| Valeur aujourd'hui | **1 000,00 €** | 926,51 € |
+| Gain / perte | +0,00 % | −7,35 % |
+| Pire baisse | 0,0 % | −6,5 % |
 
 Départ : 1 000,00 € le 14 décembre à 19 h 41. En euros : 1 000,00 €. Frais payés : 0,00 €.
 
-Trop tôt pour comparer : l'écart actuel (53,90 €) vient surtout des frais payés par l'achat simple le premier jour (0,8 % par crypto) et de quelques heures de variation des prix.
+Trop tôt pour comparer : l'écart actuel (73,49 €) vient surtout des frais payés par l'achat simple le premier jour (0,8 % par crypto) et de quelques heures de variation des prix.
 
 ![Courbe : robot contre achat simple](tableau_courbe.svg)
 
@@ -28,9 +28,9 @@ Trop tôt pour comparer : l'écart actuel (53,90 €) vient surtout des frais 
 
 ![Distance de chaque crypto à son seuil](tableau_signaux.svg)
 
-- **Bitcoin** : ⚪ en cash. Prix 41 011 €. Achat si le prix de clôture du jour dépasse **58 320 €** (+42,2 % par rapport à maintenant).
-- **Ether** : ⚪ en cash. Prix 1 283 €. Achat si le prix de clôture du jour dépasse **1 685 €** (+31,4 % par rapport à maintenant).
-- **Solana** : ⚪ en cash. Prix 51,44 €. Achat si le prix de clôture du jour dépasse **69,62 €** (+35,4 % par rapport à maintenant).
+- **Bitcoin** : ⚪ en cash. Prix 40 366 €. Achat si le prix de clôture du jour dépasse **58 320 €** (+44,5 % par rapport à maintenant).
+- **Ether** : ⚪ en cash. Prix 1 242 €. Achat si le prix de clôture du jour dépasse **1 685 €** (+35,7 % par rapport à maintenant).
+- **Solana** : ⚪ en cash. Prix 50,67 €. Achat si le prix de clôture du jour dépasse **69,62 €** (+37,4 % par rapport à maintenant).
 
 ## 🧾 Derniers mouvements
 
@@ -55,14 +55,14 @@ Aucun ordre pour l'instant.
 
 > **SIMULATION** : aucun ordre réel, aucune clé API. Données publiques Kraken réelles.
 
-Mise à jour : 2026-12-16 13:17 UTC. Démarré le 2026-12-14 18:41 UTC (1.8 jours).
+Mise à jour : 2026-12-16 15:03 UTC. Démarré le 2026-12-14 18:41 UTC (1.8 jours).
 
 | | Portefeuille protégé | Buy-and-hold équipondéré |
 |---|---|---|
-| Valeur | 1 000,00 € | 946,10 € |
-| Performance depuis le début | +0,00 % | -5,39 % |
-| Drawdown actuel | +0,00 % | -4,57 % |
-| Drawdown maximal | +0,00 % | -4,98 % |
+| Valeur | 1 000,00 € | 926,51 € |
+| Performance depuis le début | +0,00 % | -7,35 % |
+| Drawdown actuel | +0,00 % | -6,55 % |
+| Drawdown maximal | +0,00 % | -6,55 % |
 
 Cash : 1 000,00 €. Frais payés : 0,00 €. Ordres exécutés : 0 (dont 0 en maker).
 
@@ -70,9 +70,9 @@ Cash : 1 000,00 €. Frais payés : 0,00 €. Ordres exécutés : 0 (dont 0 en m
 
 | Paire | Quantité | Prix | Valeur | Poids | Cible | Tendance (SMA 50, bande 2 %) | Prochain signal |
 |---|---|---|---|---|---|---|---|
-| BTC/EUR | 0 | 41 011,05 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 58 319,77 € (+41,85 % vs clôture) |
-| ETH/EUR | 0 | 1 282,77 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 1 685,34 € (+31,38 % vs clôture) |
-| SOL/EUR | 0 | 51,44 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 69,62 € (+36,60 % vs clôture) |
+| BTC/EUR | 0 | 40 365,80 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 58 319,77 € (+41,85 % vs clôture) |
+| ETH/EUR | 0 | 1 242,16 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 1 685,34 € (+31,38 % vs clôture) |
+| SOL/EUR | 0 | 50,67 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 69,62 € (+36,60 % vs clôture) |
 
 Dernière décision : protege:2026-12-16 (bougie du 2026-12-15), phase done.
 
