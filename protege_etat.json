@@ -13,10 +13,10 @@
   "rebalance_band": "0.10"
  },
  "started_at": "2026-12-14T18:41:54.122398+00:00",
- "last_bar": "2026-12-21T00:00:00+00:00",
+ "last_bar": "2026-12-22T00:00:00+00:00",
  "decision": {
-  "id": "protege:2026-12-22",
-  "bar": "2026-12-21T00:00:00+00:00",
+  "id": "protege:2026-12-23",
+  "bar": "2026-12-22T00:00:00+00:00",
   "targets": {
    "XBTEUR": 0.0,
    "ETHEUR": 0.0,
@@ -29,19 +29,19 @@
   },
   "phase": "done",
   "closes": {
-   "XBTEUR": 42026.4,
-   "ETHEUR": 1388.31,
-   "SOLEUR": 54.16
+   "XBTEUR": 44833.1,
+   "ETHEUR": 1443.06,
+   "SOLEUR": 56.35
   },
   "seuil_achat": {
-   "XBTEUR": 54882.54432000001,
-   "ETHEUR": 1604.263344,
-   "SOLEUR": 65.52276
+   "XBTEUR": 54399.08064,
+   "ETHEUR": 1592.692056,
+   "SOLEUR": 64.998276
   },
   "seuil_vente": {
-   "XBTEUR": 52730.28768,
-   "ETHEUR": 1541.351056,
-   "SOLEUR": 62.95324
+   "XBTEUR": 52265.78336,
+   "ETHEUR": 1530.233544,
+   "SOLEUR": 62.449324000000004
   }
  },
  "pending": [],
