@@ -1,21 +1,21 @@
 {
  "version": 1,
  "mode": "simulation",
- "maj": "2026-12-23T03:03:34.983223+00:00",
- "prochaine_maj": "2026-12-23T04:17:00+00:00",
+ "maj": "2026-12-23T05:07:08.554010+00:00",
+ "prochaine_maj": "2026-12-23T06:17:00+00:00",
  "debut": "2026-12-14T18:41:54.122398+00:00",
- "jours": 8.35,
+ "jours": 8.43,
  "etat": {
   "code": "cash",
   "titre": "100 % en cash, rien à faire",
   "explication": "Les 3 cryptos sont en tendance baissière : le robot reste à l'abri en euros et attend que la tendance reparte. C'est le comportement voulu, il peut durer des semaines."
  },
- "verdict": "Le robot fait moins bien que l'achat simple de 27,11 €. Après 8 jours, cet écart ne prouve rien : la protection se juge pendant une vraie chute.",
+ "verdict": "Le robot fait moins bien que l'achat simple de 26,04 €. Après 8 jours, cet écart ne prouve rien : la protection se juge pendant une vraie chute.",
  "capital_initial": 1000.0,
  "robot": 1000.0,
- "achat_simple": 1027.11,
+ "achat_simple": 1026.04,
  "perf": 0.0,
- "perf_achat_simple": 0.027109999999999967,
+ "perf_achat_simple": 0.026040000000000063,
  "pire_baisse": 0.0,
  "pire_baisse_achat_simple": -0.07341994311190003,
  "baisse_actuelle": 0.0,
@@ -27,31 +27,31 @@
    "code": "XBTEUR",
    "nom": "Bitcoin",
    "investi": false,
-   "prix": 44217.35,
+   "prix": 44180.7,
    "valeur": 0.0,
    "seuil_achat": 54399.08064,
    "seuil_vente": 52265.78336,
-   "distance": 0.23026550980554017
+   "distance": 0.23128607378334887
   },
   {
    "code": "ETHEUR",
    "nom": "Ether",
    "investi": false,
-   "prix": 1423.98,
+   "prix": 1425.085,
    "valeur": 0.0,
    "seuil_achat": 1592.692056,
    "seuil_vente": 1530.233544,
-   "distance": 0.11847923144987993
+   "distance": 0.11761197121575218
   },
   {
    "code": "SOLEUR",
    "nom": "Solana",
    "investi": false,
-   "prix": 54.975,
+   "prix": 54.805,
    "valeur": 0.0,
    "seuil_achat": 64.998276,
    "seuil_vente": 62.449324000000004,
-   "distance": 0.18232425648021833
+   "distance": 0.18599171608429899
   }
  ],
  "en_attente": [],
@@ -160,9 +160,11 @@
    "2026-12-22T20:58:33.690443+00:00",
    "2026-12-22T22:52:09.530189+00:00",
    "2026-12-23T01:26:37.869291+00:00",
-   "2026-12-23T03:03:34.983223+00:00"
+   "2026-12-23T03:03:34.983223+00:00",
+   "2026-12-23T05:07:08.554010+00:00"
   ],
   "robot": [
+   1000.0,
    1000.0,
    1000.0,
    1000.0,
@@ -368,7 +370,8 @@
    1027.36,
    1059.98,
    1030.65,
-   1027.11
+   1027.11,
+   1026.04
   ]
  }
 }
