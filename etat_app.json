@@ -1,21 +1,21 @@
 {
  "version": 1,
  "mode": "simulation",
- "maj": "2026-12-30T22:54:48.762517+00:00",
- "prochaine_maj": "2026-12-31T00:17:00+00:00",
+ "maj": "2026-12-31T01:19:35.648517+00:00",
+ "prochaine_maj": "2026-12-31T02:17:00+00:00",
  "debut": "2026-12-14T18:41:54.122398+00:00",
- "jours": 16.18,
+ "jours": 16.28,
  "etat": {
   "code": "cash",
   "titre": "100 % en cash, rien à faire",
   "explication": "Les 3 cryptos sont en tendance baissière : le robot reste à l'abri en euros et attend que la tendance reparte. C'est le comportement voulu, il peut durer des semaines."
  },
- "verdict": "Le robot fait moins bien que l'achat simple de 71,75 €. Après 16 jours, cet écart ne prouve rien : la protection se juge pendant une vraie chute.",
+ "verdict": "Le robot fait moins bien que l'achat simple de 114,20 €. Après 16 jours, cet écart ne prouve rien : la protection se juge pendant une vraie chute.",
  "capital_initial": 1000.0,
  "robot": 1000.0,
- "achat_simple": 1071.75,
+ "achat_simple": 1114.2,
  "perf": 0.0,
- "perf_achat_simple": 0.07174999999999998,
+ "perf_achat_simple": 0.11420000000000008,
  "pire_baisse": 0.0,
  "pire_baisse_achat_simple": -0.07341994311190003,
  "baisse_actuelle": 0.0,
@@ -27,31 +27,31 @@
    "code": "XBTEUR",
    "nom": "Bitcoin",
    "investi": false,
-   "prix": 46770.5,
+   "prix": 48608.15,
    "valeur": 0.0,
-   "seuil_achat": 51163.302,
-   "seuil_vente": 49156.89800000001,
-   "distance": 0.0939224938796892
+   "seuil_achat": 50778.562079999996,
+   "seuil_vente": 48787.245919999994,
+   "distance": 0.044651196970055373
   },
   {
    "code": "ETHEUR",
    "nom": "Ether",
    "investi": false,
-   "prix": 1489.405,
+   "prix": 1556.64,
    "valeur": 0.0,
-   "seuil_achat": 1516.070268,
-   "seuil_vente": 1456.616532,
-   "distance": 0.01790330232542514
+   "seuil_achat": 1509.3513240000002,
+   "seuil_vente": 1450.1610760000003,
+   "distance": -0.030378684859697747
   },
   {
    "code": "SOLEUR",
    "nom": "Solana",
    "investi": false,
-   "prix": 56.455,
+   "prix": 58.385,
    "valeur": 0.0,
-   "seuil_achat": 61.54047600000001,
-   "seuil_vente": 59.12712400000001,
-   "distance": 0.09008017004694024
+   "seuil_achat": 61.18041600000001,
+   "seuil_vente": 58.78118400000001,
+   "distance": 0.04787901001969708
   }
  ],
  "en_attente": [],
@@ -253,9 +253,11 @@
    "2026-12-30T17:00:34.779477+00:00",
    "2026-12-30T19:11:04.557116+00:00",
    "2026-12-30T20:57:31.681138+00:00",
-   "2026-12-30T22:54:48.762517+00:00"
+   "2026-12-30T22:54:48.762517+00:00",
+   "2026-12-31T01:19:35.648517+00:00"
   ],
   "robot": [
+   1000.0,
    1000.0,
    1000.0,
    1000.0,
@@ -647,7 +649,8 @@
    1059.37,
    1050.8,
    1051.26,
-   1071.75
+   1071.75,
+   1114.2
   ]
  }
 }
