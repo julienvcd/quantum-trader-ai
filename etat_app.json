@@ -1,21 +1,21 @@
 {
  "version": 1,
  "mode": "simulation",
- "maj": "2026-12-31T11:00:27.042596+00:00",
- "prochaine_maj": "2026-12-31T12:17:00+00:00",
+ "maj": "2026-12-31T13:15:03.994087+00:00",
+ "prochaine_maj": "2026-12-31T14:17:00+00:00",
  "debut": "2026-12-14T18:41:54.122398+00:00",
- "jours": 16.68,
+ "jours": 16.77,
  "etat": {
   "code": "cash",
   "titre": "100 % en cash, rien à faire",
   "explication": "Les 3 cryptos sont en tendance baissière : le robot reste à l'abri en euros et attend que la tendance reparte. C'est le comportement voulu, il peut durer des semaines."
  },
- "verdict": "Le robot fait moins bien que l'achat simple de 98,48 €. Après 17 jours, cet écart ne prouve rien : la protection se juge pendant une vraie chute.",
+ "verdict": "Le robot fait moins bien que l'achat simple de 111,96 €. Après 17 jours, cet écart ne prouve rien : la protection se juge pendant une vraie chute.",
  "capital_initial": 1000.0,
  "robot": 1000.0,
- "achat_simple": 1098.48,
+ "achat_simple": 1111.96,
  "perf": 0.0,
- "perf_achat_simple": 0.09848000000000012,
+ "perf_achat_simple": 0.11196000000000006,
  "pire_baisse": 0.0,
  "pire_baisse_achat_simple": -0.07341994311190003,
  "baisse_actuelle": 0.0,
@@ -27,31 +27,31 @@
    "code": "XBTEUR",
    "nom": "Bitcoin",
    "investi": false,
-   "prix": 47973.2,
+   "prix": 48130.2,
    "valeur": 0.0,
    "seuil_achat": 50778.562079999996,
    "seuil_vente": 48787.245919999994,
-   "distance": 0.05847769337880315
+   "distance": 0.05502495481007763
   },
   {
    "code": "ETHEUR",
    "nom": "Ether",
    "investi": false,
-   "prix": 1539.605,
+   "prix": 1546.315,
    "valeur": 0.0,
    "seuil_achat": 1509.3513240000002,
    "seuil_vente": 1450.1610760000003,
-   "distance": -0.01965028432617444
+   "distance": -0.023904363599913214
   },
   {
    "code": "SOLEUR",
    "nom": "Solana",
    "investi": false,
-   "prix": 57.305,
+   "prix": 59.015,
    "valeur": 0.0,
    "seuil_achat": 61.18041600000001,
    "seuil_vente": 58.78118400000001,
-   "distance": 0.06762788587383306
+   "distance": 0.03669263746505136
   }
  ],
  "en_attente": [],
@@ -259,9 +259,11 @@
    "2026-12-31T05:12:49.714608+00:00",
    "2026-12-31T07:31:42.086789+00:00",
    "2026-12-31T09:03:31.663985+00:00",
-   "2026-12-31T11:00:27.042596+00:00"
+   "2026-12-31T11:00:27.042596+00:00",
+   "2026-12-31T13:15:03.994087+00:00"
   ],
   "robot": [
+   1000.0,
    1000.0,
    1000.0,
    1000.0,
@@ -665,7 +667,8 @@
    1108.74,
    1107.2,
    1100.96,
-   1098.48
+   1098.48,
+   1111.96
   ]
  }
 }
