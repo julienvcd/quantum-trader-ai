@@ -1,6 +1,6 @@
 # Mon robot crypto (simulation)
 
-**Mis à jour le jeudi 31 décembre à 18 h 03** (heure de Paris). Prochaine mise à jour vers 19 h 17. Si cette date a plus de 6 heures, la simulation est probablement arrêtée.
+**Mis à jour le jeudi 31 décembre à 20 h 02** (heure de Paris). Prochaine mise à jour vers 21 h 17. Si cette date a plus de 6 heures, la simulation est probablement arrêtée.
 
 > 🧪 **Argent fictif.** Aucun ordre réel, aucune clé API. Seuls les prix publics de Kraken sont réels.
 
@@ -14,13 +14,13 @@ Les 3 cryptos sont en tendance baissière : le robot reste à l'abri en euros et
 
 | | Robot | Achat simple |
 |---|---|---|
-| Valeur aujourd'hui | **1 000,00 €** | 1 070,56 € |
-| Gain / perte | +0,00 % | +7,06 % |
+| Valeur aujourd'hui | **1 000,00 €** | 1 071,29 € |
+| Gain / perte | +0,00 % | +7,13 % |
 | Pire baisse | 0,0 % | −7,3 % |
 
 Départ : 1 000,00 € le 14 décembre à 19 h 41. En euros : 1 000,00 €. Frais payés : 0,00 €.
 
-Le robot fait moins bien que l'achat simple de **70,56 €**. Après 17 jours, cet écart ne prouve rien : la protection se juge pendant une vraie chute.
+Le robot fait moins bien que l'achat simple de **71,29 €**. Après 17 jours, cet écart ne prouve rien : la protection se juge pendant une vraie chute.
 
 ![Courbe : robot contre achat simple](tableau_courbe.svg)
 
@@ -28,9 +28,9 @@ Le robot fait moins bien que l'achat simple de **70,56 €**. Après 17 jours,
 
 ![Distance de chaque crypto à son seuil](tableau_signaux.svg)
 
-- **Bitcoin** : ⚪ en cash. Prix 46 502 €. Achat si le prix de clôture du jour dépasse **50 779 €** (+9,2 % par rapport à maintenant).
-- **Ether** : ⚪ en cash. Prix 1 501 €. Achat si le prix de clôture du jour dépasse **1 509 €** (+0,6 % par rapport à maintenant).
-- **Solana** : ⚪ en cash. Prix 56,15 €. Achat si le prix de clôture du jour dépasse **61,18 €** (+9,0 % par rapport à maintenant).
+- **Bitcoin** : ⚪ en cash. Prix 46 629 €. Achat si le prix de clôture du jour dépasse **50 779 €** (+8,9 % par rapport à maintenant).
+- **Ether** : ⚪ en cash. Prix 1 500 €. Achat si le prix de clôture du jour dépasse **1 509 €** (+0,6 % par rapport à maintenant).
+- **Solana** : ⚪ en cash. Prix 56,12 €. Achat si le prix de clôture du jour dépasse **61,18 €** (+9,0 % par rapport à maintenant).
 
 ## 🧾 Derniers mouvements
 
@@ -55,13 +55,13 @@ Aucun ordre pour l'instant.
 
 > **SIMULATION** : aucun ordre réel, aucune clé API. Données publiques Kraken réelles.
 
-Mise à jour : 2026-12-31 17:03 UTC. Démarré le 2026-12-14 18:41 UTC (16.9 jours).
+Mise à jour : 2026-12-31 19:02 UTC. Démarré le 2026-12-14 18:41 UTC (17.0 jours).
 
 | | Portefeuille protégé | Buy-and-hold équipondéré |
 |---|---|---|
-| Valeur | 1 000,00 € | 1 070,56 € |
-| Performance depuis le début | +0,00 % | +7,06 % |
-| Drawdown actuel | +0,00 % | -3,92 % |
+| Valeur | 1 000,00 € | 1 071,29 € |
+| Performance depuis le début | +0,00 % | +7,13 % |
+| Drawdown actuel | +0,00 % | -3,85 % |
 | Drawdown maximal | +0,00 % | -7,34 % |
 
 Cash : 1 000,00 €. Frais payés : 0,00 €. Ordres exécutés : 0 (dont 0 en maker).
@@ -70,9 +70,9 @@ Cash : 1 000,00 €. Frais payés : 0,00 €. Ordres exécutés : 0 (dont 0 en m
 
 | Paire | Quantité | Prix | Valeur | Poids | Cible | Tendance (SMA 50, bande 2 %) | Prochain signal |
 |---|---|---|---|---|---|---|---|
-| BTC/EUR | 0 | 46 501,75 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 50 778,56 € (+7,71 % vs clôture) |
-| ETH/EUR | 0 | 1 500,75 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 1 509,35 € (+0,27 % vs clôture) |
-| SOL/EUR | 0 | 56,15 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 61,18 € (+7,50 % vs clôture) |
+| BTC/EUR | 0 | 46 628,95 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 50 778,56 € (+7,71 % vs clôture) |
+| ETH/EUR | 0 | 1 500,30 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 1 509,35 € (+0,27 % vs clôture) |
+| SOL/EUR | 0 | 56,12 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 61,18 € (+7,50 % vs clôture) |
 
 Dernière décision : protege:2026-12-31 (bougie du 2026-12-30), phase done.
 
