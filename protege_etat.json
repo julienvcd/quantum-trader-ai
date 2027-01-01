@@ -13,41 +13,52 @@
   "rebalance_band": "0.10"
  },
  "started_at": "2026-12-14T18:41:54.122398+00:00",
- "last_bar": "2026-12-30T00:00:00+00:00",
+ "last_bar": "2026-12-31T00:00:00+00:00",
  "decision": {
-  "id": "protege:2026-12-31",
-  "bar": "2026-12-30T00:00:00+00:00",
+  "id": "protege:2027-01-01",
+  "bar": "2026-12-31T00:00:00+00:00",
   "targets": {
    "XBTEUR": 0.0,
-   "ETHEUR": 0.0,
+   "ETHEUR": 0.3333333333333333,
    "SOLEUR": 0.0
   },
   "signals": {
    "XBTEUR": 0.0,
-   "ETHEUR": 0.0,
+   "ETHEUR": 1.0,
    "SOLEUR": 0.0
   },
   "phase": "done",
   "closes": {
-   "XBTEUR": 47144.9,
-   "ETHEUR": 1505.3,
-   "SOLEUR": 56.91
+   "XBTEUR": 46865.5,
+   "ETHEUR": 1517.03,
+   "SOLEUR": 56.75
   },
   "seuil_achat": {
-   "XBTEUR": 50778.562079999996,
-   "ETHEUR": 1509.3513240000002,
-   "SOLEUR": 61.18041600000001
+   "XBTEUR": 50374.88484,
+   "ETHEUR": 1502.534868,
+   "SOLEUR": 60.807912
   },
   "seuil_vente": {
-   "XBTEUR": 48787.245919999994,
-   "ETHEUR": 1450.1610760000003,
-   "SOLEUR": 58.78118400000001
+   "XBTEUR": 48399.39916,
+   "ETHEUR": 1443.611932,
+   "SOLEUR": 58.423288
   }
  },
- "pending": [],
+ "pending": [
+  {
+   "id": "protege:2027-01-01:ETHEUR:buy",
+   "pair": "ETHEUR",
+   "side": "buy",
+   "qty": "0.21982375",
+   "limit": "1510.07000",
+   "placed_ns": "1798766898601808000",
+   "deadline_ns": "1798781298601808000",
+   "through_vol": "0"
+  }
+ ],
  "signals": {
   "XBTEUR": 0.0,
-  "ETHEUR": 0.0,
+  "ETHEUR": 1.0,
   "SOLEUR": 0.0
  },
  "broker": {
