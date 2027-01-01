@@ -44,29 +44,32 @@
    "SOLEUR": 58.423288
   }
  },
- "pending": [
-  {
-   "id": "protege:2027-01-01:ETHEUR:buy",
-   "pair": "ETHEUR",
-   "side": "buy",
-   "qty": "0.21982375",
-   "limit": "1510.07000",
-   "placed_ns": "1798766898601808000",
-   "deadline_ns": "1798781298601808000",
-   "through_vol": "0"
-  }
- ],
+ "pending": [],
  "signals": {
   "XBTEUR": 0.0,
   "ETHEUR": 1.0,
   "SOLEUR": 0.0
  },
  "broker": {
-  "cash": "1000",
-  "positions": {},
+  "cash": "666.72295283685000000",
+  "positions": {
+   "ETHEUR": "0.21982375"
+  },
   "initial_cash": "1000",
-  "fees_paid": "0",
-  "fills": []
+  "fees_paid": "1.32779700065000000",
+  "fills": [
+   {
+    "ts": "2027-01-01T02:35:32.350367232+00:00",
+    "fill_id": "protege:2027-01-01:ETHEUR:buy",
+    "pair": "ETHEUR",
+    "side": "buy",
+    "qty": "0.21982375",
+    "price": "1510.07000",
+    "fee": "1.32779700065000000",
+    "fee_rate": "0.0040",
+    "liquidity": "maker"
+   }
+  ]
  },
  "bh": {
   "cash": "0.000189137156567680000",
