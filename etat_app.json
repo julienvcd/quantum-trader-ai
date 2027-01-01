@@ -1,24 +1,24 @@
 {
  "version": 1,
  "mode": "simulation",
- "maj": "2027-01-01T19:05:21.896763+00:00",
- "prochaine_maj": "2027-01-01T20:17:00+00:00",
+ "maj": "2027-01-01T20:55:05.574832+00:00",
+ "prochaine_maj": "2027-01-01T22:17:00+00:00",
  "debut": "2026-12-14T18:41:54.122398+00:00",
- "jours": 18.02,
+ "jours": 18.09,
  "etat": {
   "code": "partiel",
-  "titre": "investi à 34 %, le reste en cash",
+  "titre": "investi à 33 %, le reste en cash",
   "explication": "Tendance haussière seulement pour : Ether. Les autres restent en cash."
  },
- "verdict": "Le robot fait moins bien que l'achat simple de 83,03 €. Après 18 jours, cet écart ne prouve rien : la protection se juge pendant une vraie chute.",
+ "verdict": "Le robot fait moins bien que l'achat simple de 79,55 €. Après 18 jours, cet écart ne prouve rien : la protection se juge pendant une vraie chute.",
  "capital_initial": 1000.0,
- "robot": 1003.21,
- "achat_simple": 1086.24,
- "perf": 0.003209999999999935,
- "perf_achat_simple": 0.0862400000000001,
- "pire_baisse": -0.0018214573649584231,
+ "robot": 1001.04,
+ "achat_simple": 1080.59,
+ "perf": 0.0010399999999999299,
+ "perf_achat_simple": 0.08058999999999994,
+ "pire_baisse": -0.0036329614109825714,
  "pire_baisse_achat_simple": -0.07341994311190003,
- "baisse_actuelle": -0.0014730912022614673,
+ "baisse_actuelle": -0.0036329614109825714,
  "cash": 666.72,
  "frais": 1.33,
  "n_ordres": 1,
@@ -27,31 +27,31 @@
    "code": "XBTEUR",
    "nom": "Bitcoin",
    "investi": false,
-   "prix": 46464.15,
+   "prix": 46263.5,
    "valeur": 0.0,
    "seuil_achat": 50374.88484,
    "seuil_vente": 48399.39916,
-   "distance": 0.08416671433782819
+   "distance": 0.08886886724955967
   },
   {
    "code": "ETHEUR",
    "nom": "Ether",
    "investi": true,
-   "prix": 1530.695,
-   "valeur": 336.48,
+   "prix": 1520.84,
+   "valeur": 334.32,
    "seuil_achat": 1502.534868,
    "seuil_vente": 1443.611932,
-   "distance": -0.05689119517604746
+   "distance": -0.05077987691012853
   },
   {
    "code": "SOLEUR",
    "nom": "Solana",
    "investi": false,
-   "prix": 57.53,
+   "prix": 57.255,
    "valeur": 0.0,
    "seuil_achat": 60.807912,
    "seuil_vente": 58.423288,
-   "distance": 0.05697743785850862
+   "distance": 0.06205417867435159
   }
  ],
  "en_attente": [],
@@ -283,7 +283,8 @@
    "2027-01-01T13:15:06.534345+00:00",
    "2027-01-01T15:02:32.272747+00:00",
    "2027-01-01T16:58:54.546095+00:00",
-   "2027-01-01T19:05:21.896763+00:00"
+   "2027-01-01T19:05:21.896763+00:00",
+   "2027-01-01T20:55:05.574832+00:00"
   ],
   "robot": [
    1000.0,
@@ -502,7 +503,8 @@
    1004.69,
    1002.86,
    1003.57,
-   1003.21
+   1003.21,
+   1001.04
   ],
   "achat_simple": [
    991.42,
@@ -721,7 +723,8 @@
    1094.27,
    1085.36,
    1088.06,
-   1086.24
+   1086.24,
+   1080.59
   ]
  }
 }
