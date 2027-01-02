@@ -1,6 +1,6 @@
 # Mon robot crypto (simulation)
 
-**Mis à jour le samedi 2 janvier à 2 h 20** (heure de Paris). Prochaine mise à jour vers 03 h 17. Si cette date a plus de 6 heures, la simulation est probablement arrêtée.
+**Mis à jour le samedi 2 janvier à 4 h 00** (heure de Paris). Prochaine mise à jour vers 05 h 17. Si cette date a plus de 6 heures, la simulation est probablement arrêtée.
 
 > 🧪 **Argent fictif.** Aucun ordre réel, aucune clé API. Seuls les prix publics de Kraken sont réels.
 
@@ -14,13 +14,13 @@ Tendance haussière seulement pour : Ether. Les autres restent en cash.
 
 | | Robot | Achat simple |
 |---|---|---|
-| Valeur aujourd'hui | **988,34 €** | 1 038,47 € |
-| Gain / perte | −1,17 % | +3,85 % |
+| Valeur aujourd'hui | **988,93 €** | 1 041,90 € |
+| Gain / perte | −1,11 % | +4,19 % |
 | Pire baisse | −1,6 % | −7,3 % |
 
 Départ : 1 000,00 € le 14 décembre à 19 h 41. En euros : 666,72 €. Frais payés : 1,33 €.
 
-Le robot fait moins bien que l'achat simple de **50,13 €**. Après 18 jours, cet écart ne prouve rien : la protection se juge pendant une vraie chute.
+Le robot fait moins bien que l'achat simple de **52,97 €**. Après 18 jours, cet écart ne prouve rien : la protection se juge pendant une vraie chute.
 
 ![Courbe : robot contre achat simple](tableau_courbe.svg)
 
@@ -28,9 +28,9 @@ Le robot fait moins bien que l'achat simple de **50,13 €**. Après 18 jours,
 
 ![Distance de chaque crypto à son seuil](tableau_signaux.svg)
 
-- **Bitcoin** : ⚪ en cash. Prix 44 563 €. Achat si le prix de clôture du jour dépasse **49 974 €** (+12,1 % par rapport à maintenant).
-- **Ether** : 🟢 détenu (321,61 €). Prix 1 463 €. Vente si le prix de clôture du jour passe sous **1 437 €** (−1,8 % par rapport à maintenant).
-- **Solana** : ⚪ en cash. Prix 54,84 €. Achat si le prix de clôture du jour dépasse **60,44 €** (+10,2 % par rapport à maintenant).
+- **Bitcoin** : ⚪ en cash. Prix 44 817 €. Achat si le prix de clôture du jour dépasse **49 974 €** (+11,5 % par rapport à maintenant).
+- **Ether** : 🟢 détenu (322,20 €). Prix 1 466 €. Vente si le prix de clôture du jour passe sous **1 437 €** (−2,0 % par rapport à maintenant).
+- **Solana** : ⚪ en cash. Prix 54,98 €. Achat si le prix de clôture du jour dépasse **60,44 €** (+9,9 % par rapport à maintenant).
 
 ## 🧾 Derniers mouvements
 
@@ -55,13 +55,13 @@ Le robot fait moins bien que l'achat simple de **50,13 €**. Après 18 jours,
 
 > **SIMULATION** : aucun ordre réel, aucune clé API. Données publiques Kraken réelles.
 
-Mise à jour : 2027-01-02 01:20 UTC. Démarré le 2026-12-14 18:41 UTC (18.3 jours).
+Mise à jour : 2027-01-02 03:00 UTC. Démarré le 2026-12-14 18:41 UTC (18.3 jours).
 
 | | Portefeuille protégé | Buy-and-hold équipondéré |
 |---|---|---|
-| Valeur | 988,34 € | 1 038,47 € |
-| Performance depuis le début | -1,17 % | +3,85 % |
-| Drawdown actuel | -1,63 % | -6,80 % |
+| Valeur | 988,93 € | 1 041,90 € |
+| Performance depuis le début | -1,11 % | +4,19 % |
+| Drawdown actuel | -1,57 % | -6,49 % |
 | Drawdown maximal | -1,63 % | -7,34 % |
 
 Cash : 666,72 €. Frais payés : 1,33 €. Ordres exécutés : 1 (dont 1 en maker).
@@ -70,9 +70,9 @@ Cash : 666,72 €. Frais payés : 1,33 €. Ordres exécutés : 1 (dont 1 en mak
 
 | Paire | Quantité | Prix | Valeur | Poids | Cible | Tendance (SMA 50, bande 2 %) | Prochain signal |
 |---|---|---|---|---|---|---|---|
-| BTC/EUR | 0 | 44 563,05 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 49 973,91 € (+11,16 % vs clôture) |
-| ETH/EUR | 0.21982375 | 1 463,06 € | 321,61 € | 32,54 % | 33,33 % | haussière (investi) | vente si clôture < 1 436,65 € (-2,34 % vs clôture) |
-| SOL/EUR | 0 | 54,84 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 60,44 € (+8,64 % vs clôture) |
+| BTC/EUR | 0 | 44 816,65 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 49 973,91 € (+11,16 % vs clôture) |
+| ETH/EUR | 0.21982375 | 1 465,73 € | 322,20 € | 32,58 % | 33,33 % | haussière (investi) | vente si clôture < 1 436,65 € (-2,34 % vs clôture) |
+| SOL/EUR | 0 | 54,98 € | 0,00 € | 0,00 % | 0,00 % | baissière (cash) | achat si clôture > 60,44 € (+8,64 % vs clôture) |
 
 Dernière décision : protege:2027-01-02 (bougie du 2027-01-01), phase done.
 
